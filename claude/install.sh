@@ -68,6 +68,8 @@ link skills/postman-requests skills/postman-requests
 link skills/newrelic-issue   skills/newrelic-issue
 link skills/pr-review-comments skills/pr-review-comments
 link skills/devops-logs-url  skills/devops-logs-url
+link skills/message-style    skills/message-style
+link skills/sysadmin-cascade skills/sysadmin-cascade
 link agents/agent-template.md  agents/agent-template.md
 # To add more: drop it in claude/skills|agents/ and add its line above.
 

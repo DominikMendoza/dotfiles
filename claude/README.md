@@ -22,6 +22,8 @@ by hand.
 | `skills/postman-requests/`      | `~/.claude/skills/postman-requests`             |
 | `skills/newrelic-issue/`        | `~/.claude/skills/newrelic-issue`               |
 | `skills/devops-logs-url/`       | `~/.claude/skills/devops-logs-url`              |
+| `skills/message-style/`         | `~/.claude/skills/message-style`                |
+| `skills/sysadmin-cascade/`      | `~/.claude/skills/sysadmin-cascade`             |
 | `agents/agent-template.md`      | `~/.claude/agents/agent-template.md`            |
 | `marketplace.json`              | `~/.claude/local-marketplace/.claude-plugin/`   |
 | `install.sh`                    | — (creates every link above)                    |
