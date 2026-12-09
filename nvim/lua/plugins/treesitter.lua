@@ -1,17 +1,21 @@
 return {
   "nvim-treesitter/nvim-treesitter",
-  branch = "master",
+  branch = "main",
+  lazy = false,
   build = ":TSUpdate",
   config = function()
-    require("nvim-treesitter.configs").setup({
-      ensure_installed = {
-        "lua", "vim", "vimdoc",
-        "javascript", "typescript", "tsx",
-        "python", "bash", "json", "yaml",
-        "html", "css", "markdown", "markdown_inline",
-      },
-      highlight = { enable = true },
-      indent = { enable = true },
+    require("nvim-treesitter").install({
+      "lua", "vim", "vimdoc",
+      "javascript", "typescript", "tsx",
+      "java",
+      "python", "bash", "json", "yaml",
+      "html", "css", "markdown", "markdown_inline",
+    })
+
+    vim.api.nvim_create_autocmd("FileType", {
+      callback = function(event)
+        pcall(vim.treesitter.start, event.buf)
+      end,
     })
   end,
 }

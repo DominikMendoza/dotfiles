@@ -27,3 +27,8 @@ map("n", "N", "Nzzzv")
 
 -- File explorer
 map("n", "<leader>e", "<cmd>Explore<CR>", { desc = "File explorer" })
+
+map("i", "<S-Tab>", "<C-d>", { desc = "Outdent line" })
+map("n", "<S-Tab>", "<<", { desc = "Outdent line" })
+map("v", "<Tab>", ">gv", { desc = "Indent selection" })
+map("v", "<S-Tab>", "<gv", { desc = "Outdent selection" })
