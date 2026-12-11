@@ -1,5 +1,32 @@
 {
   "cleanupPeriodDays": 7,
+  "model": "opus",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/home/hyros/.claude/hooks/sonar-secrets/build-scripts/pretool-secrets.sh'",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/home/hyros/.claude/hooks/sonar-secrets/build-scripts/prompt-secrets.sh'",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  },
   "statusLine": {
     "type": "command",
     "command": "bash ~/.claude/statusline-command.sh"
@@ -9,7 +36,8 @@
     "postman@local": true,
     "vercel@claude-plugins-official": true,
     "hyros-db@hyros-devops": true,
-    "hyros-vpn@hyros-devops": true
+    "hyros-vpn@hyros-devops": true,
+    "sonarqube@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "local": {
@@ -27,10 +55,15 @@
   },
   "modelSettings": {
     "claude-opus-5-5": {
-      "effortLevel": "xhigh"
+      "effortLevel": "low"
     }
   },
   "tui": "fullscreen",
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
   "skipWorkflowUsageWarning": true,
+  "voiceEnabled": true,
   "diffSidebarOpen": false
 }
