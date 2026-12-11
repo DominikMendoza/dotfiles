@@ -78,5 +78,5 @@ I paste these texts as they are, so the markup must be right for where it goes.
   language.
 - When I ask for changes, redraft only the text I named.
 - For a Slack text, write it to the scratchpad, check it for dashes and Unicode
-  emojis, copy it with `DISPLAY=:0 xclip -selection clipboard -i <file>`, read
-  the clipboard back, and tell me it is there.
+  emojis, copy it with `wl-copy < <file>`, read it back with `wl-paste`, and
+  tell me it is there. Never leave a process running to hold the clipboard.
