@@ -27,5 +27,6 @@ return {
     map("n", "<leader>fk", fzf.keymaps,      { desc = "Search keymaps" })
     map("n", "<leader>fc", fzf.commands,     { desc = "Search commands" })
     map("n", "<leader>/",  fzf.lgrep_curbuf, { desc = "Search in current buffer" })
+    map("n", "<leader>fp", require("config.recent_projects").pick, { desc = "Open recent project" })
   end,
 }

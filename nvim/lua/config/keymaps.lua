@@ -26,7 +26,13 @@ map("n", "n", "nzzzv")
 map("n", "N", "Nzzzv")
 
 -- File explorer
-map("n", "<leader>e", "<cmd>Explore<CR>", { desc = "File explorer" })
+map("n", "<leader>e", function()
+  if vim.bo.filetype == "netrw" then
+    vim.cmd("Rexplore")
+  else
+    vim.cmd("Explore")
+  end
+end, { desc = "Toggle file explorer" })
 
 map("i", "<S-Tab>", "<C-d>", { desc = "Outdent line" })
 map("n", "<S-Tab>", "<<", { desc = "Outdent line" })
