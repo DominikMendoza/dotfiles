@@ -139,6 +139,48 @@ or an external key. Do not document obvious ones like `productId`.
 Every DTO, record and enum lives in its own file, on the backend and on the
 frontend alike.
 
+## Line breaks
+
+Do not wrap code to fit a line width. My editor soft-wraps long lines, and I end
+up joining every manual break back by hand.
+
+- **Method and function declarations, record headers:** one line, whatever the
+  length and the number of parameters.
+- **Constructors:** one line with up to 4 parameters. With 5 or more, one
+  parameter per line, which is the usual case of injected dependencies.
+- **Calls:** one line. Break only when the line passes about 200 characters,
+  and then once, between two parameters.
+- **Logger calls:** the same 200-character limit, but the single break goes
+  right after the message text, before the exception or the first parameter.
+  Never anywhere else.
+- **Builder and stream chains:** one step per line is fine, because each step is
+  its own piece of logic.
+
+```java
+// Good
+private ProductRead readProduct(long productId, List<AccountRow> accounts, SpendWindow window, DailyUsdRates usdRates) {
+
+public CampaignSpendService(
+    CampaignSpendEntityService entityService,
+    FacebookAdsService facebookAdsService,
+    CurrencyConversionService currencyConversionService,
+    PropertyConfigurationService propertyConfigurationService,
+    Clock clock) {
+
+logger.fWarn("Could not read the Meta campaign spend of ad account {} for productId {} with status {} and error type {}",
+    accountId, productId, status, errorType);
+
+logger.fError("Unexpected error reading the Meta campaign spend of productId {} from {} to {} for the ad accounts {}",
+    e, productId, since, until, accountIds);
+
+// Bad
+private ProductRead readProduct(long productId, List<AccountRow> accounts, SpendWindow window,
+    DailyUsdRates usdRates) {
+
+logger.fWarn("Could not read the Meta campaign spend of ad account {} for productId {} with status {} and error type {}", accountId, productId,
+    status, errorType);
+```
+
 ## Logging
 
 Add logs as part of the implementation. They are valuable when applied well.
@@ -152,10 +194,11 @@ Add logs as part of the implementation. They are valuable when applied well.
 Every log carries an identifier that lets the operation be traced: `productId`,
 the `external_id` of an integration, and so on.
 
-Write them as natural, readable sentences. Keep every logger call inline, never
-break the line to add parameters. Do not use the PREFIX style found in older
-code. Avoid decorative formatting: no values wrapped in `()`, no `->`, no `[]`,
-and never a long dash — the em dash below is exactly what to avoid.
+Write them as natural, readable sentences. A logger call stays on one line up
+to about 200 characters. Past that, it breaks once, right after the message
+text, as shown in Line breaks. Do not use the PREFIX style found in older code.
+Avoid decorative formatting: no values wrapped in `()`, no `->`, no `[]`, and
+never a long dash — the em dash below is exactly what to avoid.
 
 ```
 Good:  "Starting product sync for productId {} and integration {}"
