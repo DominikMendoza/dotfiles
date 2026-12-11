@@ -22,6 +22,11 @@ and wait.
 
 - Backend only. No frontend tests.
 - Resources and controllers are excluded.
+- DTOs, records, enums and other data carriers get no test class of their own.
+  The logic they hold, such as a factory, a derived value or a `toString` that
+  masks a secret, is covered from the test of the closest class that uses them,
+  usually the service. Plan test classes for the classes with behaviour:
+  services, repositories, helpers.
 - Unit tests for straightforward methods. If the size of the change calls for
   something closer to end to end, propose it and we discuss it first.
 - Aim for the highest coverage of the code that was added or modified.
