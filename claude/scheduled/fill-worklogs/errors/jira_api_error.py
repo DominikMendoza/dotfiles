@@ -1,2 +1,0 @@
-class JiraApiError(Exception):
-    pass
