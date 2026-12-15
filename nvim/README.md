@@ -1,6 +1,6 @@
 # nvim
 
-Link: `ln -s ~/Tools/dotfiles/nvim ~/.config/nvim`
+Link it with `./install.sh` from the repo root.
 
 ## External dependencies
 

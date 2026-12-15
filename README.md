@@ -1,25 +1,28 @@
 # dotfiles
-```bash
-git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
-git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
-```
 
-## Git
+My configuration files, kept in one place and linked into `~/.config`.
 
-### `bb`
+## Install
 
-Alias que carga la llave ssh de Bitbucket en el agente de la sesion actual.
+The tools must already be installed. The script only creates the links.
 
 ```bash
-alias bb='eval "$(ssh-agent -s)" && ssh-add ~/.ssh/bitbucket'
+./install.sh
 ```
 
-Hace falta antes de cualquier git que toque la red contra Bitbucket. El agente
-vive mientras viva el shell, asi que en una terminal basta correrlo una vez,
-pero en scripts o herramientas que abren un shell por comando hay que
-encadenarlo: `bb && git fetch origin staging`.
+It lists every tool in the repo. Pick a number to link `<tool>/` to
+`~/.config/<tool>`, `all` to link them all, or `quit` to finish. A config
+already in place is moved to `~/.local/state/dotfiles/backups/<date>/` first.
+Running it again is safe: links that are already correct stay as they are.
 
-### Convenciones de ramas
+## Layout
 
-Las reglas de nombre, rama base y creacion de worktrees viven en
-`claude/CLAUDE.md`, porque las consume Claude Code en cada sesion.
+| Folder           | Content                                                        |
+| ---------------- | -------------------------------------------------------------- |
+| `claude/`        | Claude Code config, with its own installer: `claude/README.md` |
+| `custom-tools/`  | Shell scripts `rgf` and `rgv`                                  |
+| `vms/`           | QEMU scripts for a Windows 11 VM: `vms/README.md`              |
+| Any other folder | Config of the tool with that name in `~/.config`               |
+
+To add a tool, create a folder named as it is in `~/.config`. A new folder that
+is not a `~/.config` tool goes in the exclusion list of `install.sh`.
