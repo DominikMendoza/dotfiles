@@ -10,6 +10,7 @@ return {
       "java",
       "python", "bash", "json", "yaml",
       "go",
+      "cpp",
       "html", "css", "markdown", "markdown_inline",
     })
 

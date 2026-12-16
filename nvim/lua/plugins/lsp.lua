@@ -12,7 +12,7 @@ return {
       })
 
       require("mason-lspconfig").setup({
-        ensure_installed = { "ts_ls", "cssls", "jsonls", "html", "gopls", "pyright" },
+        ensure_installed = { "ts_ls", "cssls", "jsonls", "html", "gopls", "pyright", "clangd" },
         automatic_enable = true,
       })
 
