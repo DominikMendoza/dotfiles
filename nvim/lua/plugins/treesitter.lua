@@ -9,6 +9,7 @@ return {
       "javascript", "typescript", "tsx",
       "java",
       "python", "bash", "json", "yaml",
+      "go",
       "html", "css", "markdown", "markdown_inline",
     })
 
