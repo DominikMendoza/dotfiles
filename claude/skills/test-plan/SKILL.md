@@ -54,3 +54,25 @@ identical ones. It stays far cleaner.
 
 No comments. To explain why a given comparison is made, use the third argument
 of the assertion, the message, rather than a comment above it.
+
+## Summary table
+
+The plan ends with a summary table of every test method it touches, grouped by
+test class. Each method carries a marker in front, the way git marks a diff:
+
+| Marker | Meaning                                       |
+| ------ | --------------------------------------------- |
+| `+`    | New test method                               |
+| `~`    | Existing test method, complemented or renamed |
+| `-`    | Test method removed                           |
+
+One row per method. Write the class only on its first row, and inside each class
+list `+` first, then `~`, then `-`. A renamed method is `~` with its new name.
+
+```
+| Class                           | Method                                   |
+| ------------------------------- | ---------------------------------------- |
+| `AudienceConditionTestCase`     | `+ aFailedUploadRemovesNoLead`           |
+|                                 | `~ aDisabledAudienceKeepsItsLeads`       |
+| `GoogleUserListServiceTestCase` | `- removeLeads_oldVoidBehaviour`         |
+```
