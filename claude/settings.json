@@ -1,6 +1,6 @@
 {
   "cleanupPeriodDays": 7,
-  "model": "opus",
+  "model": "opus[1m]",
   "hooks": {
     "PreToolUse": [
       {
@@ -55,7 +55,7 @@
   },
   "modelSettings": {
     "claude-opus-5-5": {
-      "effortLevel": "low"
+      "effortLevel": "xhigh"
     }
   },
   "tui": "fullscreen",
